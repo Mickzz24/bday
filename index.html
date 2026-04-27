@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love 💕</title>
+  <meta name="description" content="A birthday love letter crafted just for you — because you deserve the world." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════ MUSIC CONTROL ══════════════════════ -->
+  <div class="music-toggle" id="musicToggle" title="Toggle music">
+    <div class="music-icon" id="musicIcon">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+    </div>
+    <div class="music-bars" id="musicBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <audio id="bgMusic" loop>
+    <!-- Replace src with your own romantic music file -->
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ══════════════════════ HERO SECTION ══════════════════════ -->
+  <section class="hero" id="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge fade-in-up delay-1">✦ a love letter ✦</div>
+      <h1 class="hero-title fade-in-up delay-2">
+        <span class="title-for">For</span>
+        <span class="title-name">You</span>
+        <span class="title-heart">❤️</span>
+      </h1>
+      <p class="hero-sub fade-in-up delay-3">
+        Every moment with you is a memory I never want to forget.<br/>
+        Today is your day — and I made this just for you.
+      </p>
+      <div class="scroll-indicator fade-in-up delay-4">
+        <div class="scroll-dot"></div>
+        <span>scroll to explore</span>
+      </div>
+    </div>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+  </section>
+
+  <!-- ══════════════════════ VIDEO SECTION ══════════════════════ -->
+  <section class="videos-section" id="videos">
+    <div class="section-label reveal-up">Our Story in Frames</div>
+    <h2 class="section-heading reveal-up">Moments I Treasure</h2>
+    <p class="section-sub reveal-up">
+      Three chapters of us — played on repeat in my heart.
+    </p>
+
+    <div class="videos-container">
+
+      <!-- Video 1 — Featured / Large -->
+      <div class="video-card card-featured reveal-slide-left" id="videoCard1">
+        <div class="video-wrapper">
+          <video
+            id="vid1"
+            src="video1.mp4"
+            loop
+            muted
+            playsinline
+            poster="poster1.jpg"
+          ></video>
+          <div class="video-overlay">
+            <button class="play-btn" aria-label="Play video 1">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="video-caption">
+          <span class="caption-number">01</span>
+          <div>
+            <h3 class="caption-title">The Day It All Started</h3>
+            <p class="caption-sub">Where our story truly began.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos 2 & 3 stacked -->
+      <div class="video-stack">
+
+        <div class="video-card card-small reveal-slide-right" id="videoCard2" style="animation-delay: 0.15s;">
+          <div class="video-wrapper">
+            <video
+              id="vid2"
+              src="video2.mp4"
+              loop
+              muted
+              playsinline
+              poster="poster2.jpg"
+            ></video>
+            <div class="video-overlay">
+              <button class="play-btn small" aria-label="Play video 2">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="video-caption">
+            <span class="caption-number">02</span>
+            <div>
+              <h3 class="caption-title">Laughing Till It Hurts</h3>
+              <p class="caption-sub">My favourite sound in the world.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card card-small reveal-slide-right" id="videoCard3" style="animation-delay: 0.3s;">
+          <div class="video-wrapper">
+            <video
+              id="vid3"
+              src="video3.mp4"
+              loop
+              muted
+              playsinline
+              poster="poster3.jpg"
+            ></video>
+            <div class="video-overlay">
+              <button class="play-btn small" aria-label="Play video 3">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="video-caption">
+            <span class="caption-number">03</span>
+            <div>
+              <h3 class="caption-title">Us Against the World</h3>
+              <p class="caption-sub">Always, in every adventure.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ LOVE LETTER SECTION ══════════════════════ -->
+  <section class="letter-section" id="letter">
+    <div class="letter-bg-glow"></div>
+    <div class="letter-particles" id="letterParticles"></div>
+
+    <div class="letter-wrapper reveal-up">
+      <div class="letter-card">
+
+        <div class="letter-header">
+          <div class="letter-stamp">💌</div>
+          <div class="letter-date">April 27, 2026</div>
+        </div>
+
+        <div class="letter-divider">
+          <svg viewBox="0 0 200 10" preserveAspectRatio="none">
+            <path class="divider-path" d="M0,5 Q50,0 100,5 Q150,10 200,5" stroke="currentColor" fill="none" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <h2 class="letter-salutation">My Dearest,</h2>
+
+        <div class="letter-body" id="letterBody">
+          <p class="letter-line hidden-line">Some people spend their whole lives searching for someone who makes the ordinary feel extraordinary.</p>
+          <p class="letter-line hidden-line">I found that in you — in the way you laugh at your own jokes before the punchline, in the way you care so fiercely, in the way you light up every room you walk into.</p>
+          <p class="letter-line hidden-line">You are, without question, the greatest adventure I never planned.</p>
+          <p class="letter-line hidden-line">On this birthday, I want you to know that every single day with you is a gift I do not take for granted. Every morning I wake up glad — glad that life somehow, impossibly, led me to you.</p>
+          <p class="letter-line hidden-line">You are loved more than words on a page could ever hold. But I tried anyway — because you deserve to know.</p>
+        </div>
+
+        <div class="letter-closing hidden-line" id="letterClosing">
+          <p>With all my love, forever and always,</p>
+          <div class="letter-signature">Your Person 💕</div>
+        </div>
+
+        <div class="letter-deco">
+          <span class="deco-heart">❤</span>
+          <span class="deco-heart">♡</span>
+          <span class="deco-heart">❤</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ TIMELINE / MEMORIES STRIP ══════════════════════ -->
+  <section class="memories-section" id="memories">
+    <div class="section-label reveal-up">A Year of Us</div>
+    <h2 class="section-heading reveal-up">Little Moments, Big Love</h2>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item reveal-left">
+        <div class="timeline-dot">✦</div>
+        <div class="timeline-card">
+          <span class="timeline-tag">Chapter One</span>
+          <h3>The Beginning</h3>
+          <p>Before you, I didn't know what I was missing. After you, I couldn't imagine anything else.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right reveal-right">
+        <div class="timeline-dot">♡</div>
+        <div class="timeline-card">
+          <span class="timeline-tag">Chapter Two</span>
+          <h3>Growing Together</h3>
+          <p>Every argument, every quiet night, every shared meal — all of it weaving us closer together.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-left">
+        <div class="timeline-dot">✦</div>
+        <div class="timeline-card">
+          <span class="timeline-tag">Chapter Three</span>
+          <h3>Today & Beyond</h3>
+          <p>Here's to growing older together — and loving every single page of the story we're writing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ CLOSING SECTION ══════════════════════ -->
+  <section class="closing-section" id="closing">
+    <canvas id="closingCanvas"></canvas>
+    <div class="closing-glow"></div>
+
+    <div class="closing-content">
+      <div class="closing-ornament reveal-scale">✦</div>
+      <h2 class="closing-wish reveal-scale">Happy Birthday,<br/><span class="closing-name">My Love</span></h2>
+      <p class="closing-text reveal-scale delay-1">
+        May this year bring you everything you deserve —<br/>
+        joy, peace, magic, and more love than you can hold.
+      </p>
+      <div class="closing-hearts" id="closingHearts"></div>
+      <div class="closing-candle reveal-scale delay-2">🕯️</div>
+      <p class="closing-whisper reveal-scale delay-3">Make a wish...</p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
